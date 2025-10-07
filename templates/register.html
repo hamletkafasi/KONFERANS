@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <legend>Kayıt Ol</legend>
+  <form method="post">
+    <div class="grid cols-3">
+      <div><label>Ad Soyad</label><input name="full_name" required></div>
+      <div><label>Kullanıcı Adı</label><input name="username" required></div>
+      <div><label>Branş</label><input name="branch" required></div>
+    </div>
+    <div class="grid cols-2">
+      <div><label>Şifre</label><input type="password" name="password" required></div>
+      <div><label>Şifre (Tekrar)</label><input type="password" name="password2" required></div>
+    </div>
+    <button class="btn btn-ted" type="submit">Kaydol</button>
+  </form>
+</div>
+{% endblock %}

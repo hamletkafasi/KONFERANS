@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <legend>Bildirimler</legend>
+  <form method="post" action="{{ url_for('notifications_read_all') }}" style="margin-bottom:.75rem">
+    <button class="btn btn-muted" type="submit">Hepsini Okundu İşaretle</button>
+  </form>
+  <table class="table">
+    <thead><tr><th>Tarih</th><th>Mesaj</th><th>Durum</th></tr></thead>
+    <tbody>
+      {% for n in notes %}
+      <tr><td>{{ n.created_at.strftime('%d.%m.%Y %H:%M') }}</td><td>{{ n.message }}</td><td>{{ 'Okundu' if n.read else 'Yeni' }}</td></tr>
+      {% else %}<tr><td colspan="3">Bildirim yok.</td></tr>{% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

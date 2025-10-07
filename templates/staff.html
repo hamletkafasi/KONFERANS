@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="grid cols-2">
+  <div class="card">
+    <legend>Bekleyen Talepler</legend>
+    <table class="table">
+      <thead><tr><th>Tarih</th><th>Saat</th><th>Kullanıcı</th><th>Gerekçe</th><th>İşlem</th></tr></thead>
+      <tbody>
+        {% for r in pending %}
+        <tr>
+          <td>{{ r.date.strftime('%d.%m.%Y') }}</td>
+          <td>{{ r.slot }}</td>
+          <td>{{ r.requester.full_name }} ({{ r.requester.branch }})</td>
+          <td>{{ r.reason }}</td>
+          <td style="display:flex;gap:.35rem;flex-wrap:wrap">
+            <form method="post" action="{{ url_for('approve_request', rid=r.id) }}"><button class="btn btn-ok">Onay</button></form>
+            <form method="post" action="{{ url_for('reject_request', rid=r.id) }}"><input name="reason" placeholder="Gerekçe" required><button class="btn btn-bad">Red</button></form>
+          </td>
+        </tr>
+        {% else %}<tr><td colspan="5">Bekleyen talep yok.</td></tr>{% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <legend>Gün/Saat Blokla</legend>
+    <form method="post" action="{{ url_for('block_slots') }}">
+      <div class="grid cols-2">
+        <div><label>Tarih</label><input type="date" name="date" required></div>
+        <div><label>Gerekçe</label><input name="reason" placeholder="Örn: Okul etkinliği" required></div>
+      </div>
+      <div style="margin:.5rem 0">
+        {% for s in slots %}
+        <label style="display:inline-flex;align-items:center;gap:.35rem;margin:.2rem .5rem .2rem 0;"><input type="checkbox" name="slots" value="{{ s }}"> {{ s }}</label>
+        {% endfor %}
+      </div>
+      <button class="btn btn-ted" type="submit">Blokla</button>
+    </form>
+  </div>
+
+  <div class="card" style="grid-column:span 2">
+    <legend>Aktif Bloklar</legend>
+    <table class="table">
+      <thead><tr><th>Tarih</th><th>Saat</th><th>Gerekçe</th><th>Kim Blokladı</th><th>İşlem</th></tr></thead>
+      <tbody>
+        {% for b in blocks %}
+        <tr>
+          <td>{{ b.date.strftime('%d.%m.%Y') }}</td>
+          <td>{{ b.slot }}</td>
+          <td>{{ b.reason }}</td>
+          <td>{{ b.staff.full_name }}</td>
+          <td><form method="post" action="{{ url_for('unblock', bid=b.id) }}"><button class="btn btn-muted">Kaldır</button></form></td>
+        </tr>
+        {% else %}<tr><td colspan="5">Blok yok.</td></tr>{% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <legend>Raporlar</legend>
+    <form method="get" action="{{ url_for('export_excel') }}" style="display:flex;gap:.5rem;align-items:end">
+      <div><label>Başlangıç</label><input type="date" name="from" required></div>
+      <div><label>Bitiş</label><input type="date" name="to" required></div>
+      <button class="btn">Excel</button>
+    </form>
+    <form method="get" action="{{ url_for('export_pdf') }}" style="display:flex;gap:.5rem;align-items:end;margin-top:.5rem">
+      <div><label>Başlangıç</label><input type="date" name="from" required></div>
+      <div><label>Bitiş</label><input type="date" name="to" required></div>
+      <button class="btn">PDF</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

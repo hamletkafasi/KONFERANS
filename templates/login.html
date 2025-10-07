@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="grid cols-2">
+  <div class="card">
+    <legend>Giriş Yap</legend>
+    <form method="post">
+      <label>Kullanıcı Adı</label><input name="username" required>
+      <label>Şifre</label><input type="password" name="password" required>
+      <button class="btn btn-ted" type="submit">Giriş</button>
+    </form>
+  </div>
+  <div class="card"><legend>Hesabın yok mu?</legend><a class="btn" href="{{ url_for('register') }}">Kayıt Ol</a></div>
+</div>
+{% endblock %}

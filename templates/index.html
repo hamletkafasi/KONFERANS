@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="grid cols-3">
+  <div class="card">
+    <legend>Gün • {{ selected_date.strftime('%d.%m.%Y') }}</legend>
+    {% if next_holiday %}
+    <div class="badge">En yakın tatil: {{ next_holiday['name'] }} — {{ (next_holiday['date']-dt.today().date()).days }} gün</div>
+    {% endif %}
+    <form method="get" action="{{ url_for('index') }}" style="display:flex;gap:.5rem;margin:.75rem 0">
+      <input type="date" name="date" value="{{ selected_date.strftime('%Y-%m-%d') }}"/>
+      <button class="btn">Günü Aç</button>
+      <a class="btn btn-muted" href="{{ url_for('index', date=prev_month_date.strftime('%Y-%m-%d')) }}">⟵ Önceki Ay</a>
+      <a class="btn btn-muted" href="{{ url_for('index', date=dt.today().strftime('%Y-%m-%d')) }}">Bugün</a>
+      <a class="btn btn-muted" href="{{ url_for('index', date=next_month_date.strftime('%Y-%m-%d')) }}">Sonraki Ay ⟶</a>
+    </form>
+    <form method="post" action="{{ url_for('create_request') }}">
+      <input type="hidden" name="date" value="{{ selected_date.strftime('%Y-%m-%d') }}"/>
+      <div style="display:flex;flex-direction:column;gap:.5rem">
+        {% for s in slots %}
+        <label style="display:flex;align-items:center;gap:.5rem;">
+          {% set st = day_status.get(s) %}
+          {% if st == 'available' %}
+            <input type="checkbox" name="slots" value="{{ s }}"/><span class="badge ok">Boş</span>
+          {% elif st == 'blocked' %}
+            <input type="checkbox" disabled/><span class="badge bad">Bloklu</span>
+          {% elif st == 'approved' %}
+            <input type="checkbox" disabled/><span class="badge bad">Dolu</span>
+          {% else %}
+            <input type="checkbox" disabled/><span class="badge pending">Bekleyen</span>
+          {% endif %}
+          <strong style="min-width:130px;display:inline-block">{{ s }}</strong>
+        </label>
+        {% endfor %}
+        <div>
+          <label>Gerekçe</label>
+          <textarea name="reason" rows="3" required placeholder="Neden kullanmak istiyorsunuz?"></textarea>
+        </div>
+        {% if current_user.is_authenticated %}
+        <button class="btn btn-ted" type="submit">Seçili Saatlere Talep Gönder</button>
+        {% else %}<div class="badge">Talep göndermek için giriş yapın.</div>{% endif %}
+      </div>
+    </form>
+  </div>
+
+  <div class="card" style="grid-column:span 2">
+    <legend>Aylık Takvim • {{ selected_date.strftime('%B %Y') }}</legend>
+    <div class="calendar">
+      {% for week in month_matrix %}
+        {% for d in week %}
+          <div class="cell">
+            <div class="d">{{ d.day }}</div>
+            <div class="sub">
+              {% if d in holidays %}<span class="badge holiday">Tatil</span>{% endif %}
+              {% set sums = day_summary.get(d) %}
+              {% if sums %}
+                {% if sums['approved'] %}<span class="badge bad">Dolu {{ sums['approved'] }}</span>{% endif %}
+                {% if sums['pending'] %}<span class="badge pending">Bekleyen {{ sums['pending'] }}</span>{% endif %}
+                {% if sums['blocked'] %}<span class="badge bad">Blok {{ sums['blocked'] }}</span>{% endif %}
+                {% if sums['available'] %}<span class="badge ok">Boş {{ sums['available'] }}</span>{% endif %}
+              {% endif %}
+            </div>
+            <a class="btn btn-muted" style="position:absolute;bottom:.5rem;right:.5rem;font-size:.8rem" href="{{ url_for('index', date=d.strftime('%Y-%m-%d')) }}">Gün</a>
+          </div>
+        {% endfor %}
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}

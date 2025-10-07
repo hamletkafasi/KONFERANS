@@ -1,0 +1,40 @@
+:root{--ted:#e4002b;--ink:#0f172a;--muted:#f1f5f9;--ok:#16a34a;--warn:#eab308;--bad:#e11d48;}
+*{box-sizing:border-box}
+body{font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Arial; margin:0; color:var(--ink); background:#fff;}
+.navbar{display:flex;align-items:center;gap:.75rem;padding:.75rem 1rem;border-bottom:1px solid #e5e7eb;position:sticky;top:0;background:#fff;z-index:10}
+.navbar .brand{display:flex;align-items:center;gap:.55rem;text-decoration:none;color:var(--ink);font-weight:800}
+.navbar .brand img{width:40px;height:40px;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.navbar a{color:var(--ink);text-decoration:none}
+.nav-right{margin-left:auto;display:flex;gap:.5rem;align-items:center}
+.container{max-width:1100px;margin:0 auto;padding:1rem}
+.grid{display:grid;gap:1rem}
+.cols-2{grid-template-columns:1fr 1fr}
+.cols-3{grid-template-columns:repeat(3,1fr)}
+.card{background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:1rem;box-shadow:0 6px 20px rgba(2,6,23,.04)}
+legend{font-weight:800;margin-bottom:.75rem}
+.btn{display:inline-flex;align-items:center;gap:.4rem;padding:.55rem .85rem;border-radius:999px;border:1px solid #e5e7eb;background:#fff;cursor:pointer}
+.btn:hover{background:#f8fafc}
+.btn-ted{background:var(--ted);color:#fff;border-color:var(--ted)}
+.btn-ok{background:var(--ok);color:#fff;border-color:var(--ok)}
+.btn-bad{background:var(--bad);color:#fff;border-color:var(--bad)}
+.btn-muted{background:#f3f4f6}
+input,select,textarea{padding:.6rem .7rem;border-radius:10px;border:1px solid #e5e7eb;width:100%}
+label{font-size:.9rem;color:#334155;display:block;margin-bottom:.35rem}
+.table{width:100%;border-collapse:collapse}
+.table th,.table td{border-bottom:1px solid #e5e7eb;text-align:left;padding:.55rem .5rem;font-size:.95rem}
+.badge{display:inline-flex;align-items:center;padding:.2rem .5rem;border-radius:999px;font-size:.75rem;border:1px solid #e5e7eb}
+.badge.ok{border-color:#16a34a33;color:#166534;background:#dcfce7}
+.badge.bad{border-color:#e11d4833;color:#9f1239;background:#ffe4e6}
+.badge.pending{border-color:#eab30833;color:#854d0e;background:#fef9c3}
+.badge.holiday{background:#e11d48;color:#fff;border-color:#e11d48}
+.calendar{display:grid;grid-template-columns:repeat(7,1fr);border:1px solid #e5e7eb;border-radius:14px;overflow:hidden}
+.calendar .cell{border-right:1px solid #f1f5f9;border-bottom:1px solid #f1f5f9;min-height:100px;padding:.5rem;position:relative}
+.calendar .cell:nth-child(7n){border-right:none}
+.calendar .cell .d{font-weight:700}
+.calendar .cell .sub{font-size:.75rem;color:#475569;display:flex;gap:.35rem;flex-wrap:wrap}
+.calendar .cell:hover{background:#fafafa}
+.flash{padding:.65rem .85rem;border-radius:10px;margin:.75rem 0;background:#f0f9ff;border:1px solid #bae6fd}
+.bell{position:relative;display:inline-block;padding:.35rem .6rem;border-radius:999px;background:#f3f4f6;text-decoration:none;color:#111}
+.bell .dot{position:absolute;top:-3px;right:-3px;min-width:18px;height:18px;background:#ef4444;color:#fff;border-radius:999px;font-size:.72rem;display:flex;align-items:center;justify-content:center;padding:0 4px}
+@media (max-width:900px){.grid.cols-2,.grid.cols-3{grid-template-columns:1fr} .navbar{flex-wrap:wrap;gap:.5rem}}
+footer{padding:2rem 1rem;text-align:center;color:#64748b}

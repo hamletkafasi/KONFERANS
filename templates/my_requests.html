@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <legend>Taleplerim</legend>
+  <table class="table">
+    <thead><tr><th>Tarih</th><th>Saat</th><th>Durum</th><th>Gerekçe</th><th>Yanıt</th></tr></thead>
+    <tbody>
+      {% for r in rows %}
+      <tr>
+        <td>{{ r.date.strftime('%d.%m.%Y') }}</td>
+        <td>{{ r.slot }}</td>
+        <td>{{ r.status|tr_status }}</td>
+        <td>{{ r.reason }}</td>
+        <td>{{ r.reject_reason or '' }}</td>
+      </tr>
+      {% else %}<tr><td colspan="5">Henüz talebiniz yok.</td></tr>{% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

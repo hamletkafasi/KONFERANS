@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>{{ title or "TED Konferans Salonu" }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <nav class="navbar">
+    <a class="brand" href="{{ url_for('index') }}">
+      <img src="{{ url_for('static', filename='img/logo.png') }}" alt="logo">
+      <span>TED Konferans Salonu</span>
+    </a>
+    <a href="{{ url_for('index') }}">Salon</a>
+    {% if current_user.is_authenticated %}
+      <a href="{{ url_for('my_requests') }}">Taleplerim</a>
+      {% if current_user.role in ['staff','admin'] %}<a href="{{ url_for('staff_panel') }}">Yetkili</a>{% endif %}
+      {% if current_user.role == 'admin' %}<a href="{{ url_for('admin_panel') }}">Admin</a>{% endif %}
+    {% endif %}
+    <div class="nav-right">
+      {% if current_user.is_authenticated %}
+        <a class="bell" href="{{ url_for('notifications') }}">🔔{% if unread_count and unread_count>0 %}<span class="dot">{{ unread_count }}</span>{% endif %}</a>
+        <span>Merhaba, {{ current_user.full_name.split(' ')[0] }}</span>
+        <a class="btn btn-muted" href="{{ url_for('logout') }}">Çıkış</a>
+      {% else %}
+        <a class="btn" href="{{ url_for('login') }}">Giriş</a>
+        <a class="btn btn-ted" href="{{ url_for('register') }}">Kayıt Ol</a>
+      {% endif %}
+    </div>
+  </nav>
+  <main class="container">
+    {% for m in get_flashed_messages() %}<div class="flash">{{ m }}</div>{% endfor %}
+    {% block content %}{% endblock %}
+  </main>
+  <footer>© {{ dt.utcnow().year }} TED</footer>
+</body>
+</html>

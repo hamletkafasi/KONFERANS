@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="grid cols-2">
+  <div class="card">
+    <legend>Yeni Kayıtlar</legend>
+    <table class="table">
+      <thead><tr><th>Ad Soyad</th><th>K.adı</th><th>Branş</th><th>İşlem</th></tr></thead>
+      <tbody>
+        {% for u in new_users %}
+        <tr>
+          <td>{{ u.full_name }}</td><td>{{ u.username }}</td><td>{{ u.branch }}</td>
+          <td style="display:flex;gap:.35rem;flex-wrap:wrap">
+            <form method="post" action="{{ url_for('approve_user', uid=u.id) }}"><button class="btn btn-ok">Onayla</button></form>
+            <form method="post" action="{{ url_for('delete_user', uid=u.id) }}"><button class="btn btn-bad">Sil</button></form>
+          </td>
+        </tr>
+        {% else %}<tr><td colspan="4">Bekleyen kayıt yok.</td></tr>{% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <legend>Kullanıcılar</legend>
+    <table class="table">
+      <thead><tr><th>Ad Soyad</th><th>K.adı</th><th>Rol</th><th>Durum</th><th>İşlem</th></tr></thead>
+      <tbody>
+        {% for u in users %}
+        <tr>
+          <td>{{ u.full_name }}</td><td>{{ u.username }}</td><td>{{ u.role }}</td><td>{{ 'Onaylı' if u.approved else 'Bekliyor' }}</td>
+          <td style="display:flex;gap:.35rem;flex-wrap:wrap">
+            <form method="post" action="{{ url_for('toggle_role', uid=u.id) }}"><button class="btn">Rol: {{ 'Personel' if u.role=='staff' else ('Admin' if u.role=='admin' else 'Kullanıcı') }}</button></form>
+            <form method="post" action="{{ url_for('reset_password', uid=u.id) }}"><input name="password" placeholder="Yeni şifre" required><button class="btn">Şifre Sıfırla</button></form>
+            <form method="post" action="{{ url_for('delete_user', uid=u.id) }}"><button class="btn btn-bad">Sil</button></form>
+          </td>
+        </tr>
+        {% else %}<tr><td colspan="5">Kayıtlı kullanıcı yok.</td></tr>{% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

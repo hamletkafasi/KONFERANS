@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <legend>Bloklama Onayı</legend>
+  <p>Seçtiğiniz tarih ve saatlerde aşağıdaki talepler mevcut. Bloklarsanız ilgili talepler <strong>reddedilecek</strong> ve kullanıcılara bildirim gidecek.</p>
+  <table class="table">
+    <thead><tr><th>Tarih</th><th>Saat</th><th>Kullanıcı</th><th>Durum</th><th>Gerekçe</th></tr></thead>
+    <tbody>
+      {% for r in impacted %}
+      <tr>
+        <td>{{ r.date.strftime('%d.%m.%Y') }}</td>
+        <td>{{ r.slot }}</td>
+        <td>{{ r.requester.full_name }} ({{ r.requester.username }})</td>
+        <td>{{ r.status|tr_status }}</td>
+        <td>{{ r.reason }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <form method="post" action="{{ url_for('block_slots') }}">
+    <input type="hidden" name="date" value="{{ date_str }}">
+    {% for s in slots %}<input type="hidden" name="slots" value="{{ s }}">{% endfor %}
+    <input type="hidden" name="reason" value="{{ reason }}">
+    <input type="hidden" name="confirm" value="1">
+    <a class="btn btn-muted" href="{{ url_for('staff_panel') }}">Vazgeç</a>
+    <button class="btn btn-ted" type="submit">Onayla ve Blokla</button>
+  </form>
+</div>
+{% endblock %}
